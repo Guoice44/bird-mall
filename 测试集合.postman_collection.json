@@ -1,0 +1,1775 @@
+{
+  "info": {
+    "_postman_id": "dd7a053e-f733-4e39-a4df-04b0013b49a3",
+    "name": "测试集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52739388",
+    "_collection_link": "https://go.postman.co/collection/52739388-dd7a053e-f733-4e39-a4df-04b0013b49a3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "用户与权限管理",
+      "item": [
+        {
+          "name": "用户登录",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "gxp666",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "123456",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/user/login",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "user",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "用户注册",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "gxpmer",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "123456",
+                  "type": "text"
+                },
+                {
+                  "key": "role",
+                  "value": "merchant",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "13800138000",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/user/register",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "user",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "获取当前用户信息",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cDY2NiIsImV4cCI6MTc3MjY4OTU0MH0.jJrt3dZ8oVCfdXtJU3WnaXe_ll7WeQiq7v2LKHbhsoU",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:8080/user/info",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "user",
+                "info"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "管理员禁用/启用用户",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cHJvb3QiLCJleHAiOjE3NzI2Mjc4ODd9.P4wVg9Gj0tklhEdJS0B0mPlTBgFzusRqDQwLWPM74HY",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "userId",
+                  "value": "6",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "1",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/user/updateStatus",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "user",
+                "updateStatus"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "管理员查询用户列表",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cHJvb3QiLCJleHAiOjE3NzI2Mjg2NzZ9.DIOX1UAKIG18XlfriuweaBkI8wNVbEgaSwwKaGIwd-k",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:8080/user/list?username=&role=&pageNum=1&pageSize=10",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "user",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "username",
+                  "value": ""
+                },
+                {
+                  "key": "role",
+                  "value": ""
+                },
+                {
+                  "key": "pageNum",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "用户登出",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cDY2NiIsImV4cCI6MTc3MjY4OTU0MH0.jJrt3dZ8oVCfdXtJU3WnaXe_ll7WeQiq7v2LKHbhsoU",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://localhost:8080/user/logout",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "user",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "商家管理",
+      "item": [
+        {
+          "name": "商家提交入驻信息",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cDY2NiIsImV4cCI6MTc3MjYzMDI0NX0._x6vWz-p98IHGfmNqdKD52DyMs5qQxmDh6ND7XCZDfw\"",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "userId",
+                  "value": "4",
+                  "type": "text"
+                },
+                {
+                  "key": "merchantName",
+                  "value": "小米官方旗舰店",
+                  "type": "text"
+                },
+                {
+                  "key": "businessLicense",
+                  "value": "http://example.com/license.jpg",
+                  "type": "text"
+                },
+                {
+                  "key": "contactPerson",
+                  "value": "张三",
+                  "type": "text"
+                },
+                {
+                  "key": "contactPhone",
+                  "value": "13900139000",
+                  "type": "text"
+                },
+                {
+                  "key": "address",
+                  "value": "北京市海淀区",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/merchant/submit",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "merchant",
+                "submit"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "管理员审核商家入驻",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cHJvb3QiLCJleHAiOjE3NzI2MzAyOTB9.vxwojafnIGkYcOyxXziuA--GPAEx06DPQQEf2mcfPeM",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "merchantId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "auditStatus",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "rejectReason",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/merchant/audit",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "merchant",
+                "audit"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "管理员查询商家列表",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cHJvb3QiLCJleHAiOjE3NzI2MDcwMjB9.89w06vaJ_5JAYMugMgPC_psknXG9Y5h1bMKDUVl0L14",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:8080/merchant/list?merchantName=&auditStatus=2&pageNum=1&pageSize=10",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "merchant",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "merchantName",
+                  "value": ""
+                },
+                {
+                  "key": "auditStatus",
+                  "value": "2"
+                },
+                {
+                  "key": "pageNum",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "商家查询自身商品列表",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cDY2NiIsImV4cCI6MTc3MjYwODI1MH0.kwx3VdhdoIXDG61lmzF1C9cJxoq9TagyVoXbjZ1wffI\"",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:8080/merchant/product/list?merchantId=1&status=2&pageNum=1&pageSize=10",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "merchant",
+                "product",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "merchantId",
+                  "value": "1"
+                },
+                {
+                  "key": "status",
+                  "value": "2"
+                },
+                {
+                  "key": "pageNum",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "商家查询自身订单列表",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cDY2NiIsImV4cCI6MTc3MjYwOTU1MX0.Sl-cuAARy2tLIWolNCgKEU_zTknQnLTnT0AF4VM_d3k\"",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:8080/merchant/order/list?merchantId=1&status=1&pageNum=1&pageSize=10",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "merchant",
+                "order",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "merchantId",
+                  "value": "1"
+                },
+                {
+                  "key": "status",
+                  "value": "1"
+                },
+                {
+                  "key": "pageNum",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "商品分类管理",
+      "item": [
+        {
+          "name": "管理员添加商品分类",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cHJvb3QiLCJleHAiOjE3NzI2MDA2MDN9.DGUhRsYKpohx8RBVpYIOeVfT3iSUuGf4SijYo0HrDbY",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "categoryName",
+                  "value": "vivo手机",
+                  "type": "text"
+                },
+                {
+                  "key": "parentId",
+                  "value": "3",
+                  "type": "text"
+                },
+                {
+                  "key": "sort",
+                  "value": "7",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/category/add",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "category",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "管理员修改商品分类",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cHJvb3QiLCJleHAiOjE3NzI2MDA2MDN9.DGUhRsYKpohx8RBVpYIOeVfT3iSUuGf4SijYo0HrDbY",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "categoryId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "categoryName",
+                  "value": "数码",
+                  "type": "text"
+                },
+                {
+                  "key": "parentId",
+                  "value": "0",
+                  "type": "text"
+                },
+                {
+                  "key": "sort",
+                  "value": "3",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "1",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/category/update",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "category",
+                "update"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "查询商品分类列表",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cHJvb3QiLCJleHAiOjE3NzI2MDA2MDN9.DGUhRsYKpohx8RBVpYIOeVfT3iSUuGf4SijYo0HrDbY",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://localhost:8080/category/list?parentId=0",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "category",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "parentId",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "商品管理",
+      "item": [
+        {
+          "name": "商品列表查询",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/product/list?keyword=手机&categoryId=1&pageNum=1&pageSize=10",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "product",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "keyword",
+                  "value": "手机"
+                },
+                {
+                  "key": "categoryId",
+                  "value": "1"
+                },
+                {
+                  "key": "pageNum",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "商品详情查询",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/product/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "product",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "商家添加商品",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "小米手机",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "1999.00",
+                  "type": "text"
+                },
+                {
+                  "key": "stock",
+                  "value": "100",
+                  "type": "text"
+                },
+                {
+                  "key": "categoryId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "merchantId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "imgUrl",
+                  "value": "http://example.com/phone.jpg",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "小米手机详情",
+                  "type": "text"
+                },
+                {
+                  "key": "imageList",
+                  "value": "http://example.com/phone1.jpg,http://example.com/phone2.jpg",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/product/add",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "product",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "平台审核商品上下架",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cHJvb3QiLCJleHAiOjE3NzI2MjY5Nzd9.FK8NF2QqFQjY_xQoGR-jlGT5-m8PqqNcp8I1B1Y2kd4",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "productId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "rejectReason",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/product/updateStatus",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "product",
+                "updateStatus"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "商家修改商品信息",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cDY2NiIsImV4cCI6MTc3MjYyNDIwMn0.WaZgKP87qix9Q0y_BEz2wxPFCSLgYRrUJ1tnDsn90gk\"",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "productId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "name",
+                  "value": "小米手机14",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "2999.00",
+                  "type": "text"
+                },
+                {
+                  "key": "stock",
+                  "value": "200",
+                  "type": "text"
+                },
+                {
+                  "key": "categoryId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "imgUrl",
+                  "value": "http://example.com/phone14.jpg",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "小米手机14详情",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/product/update",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "product",
+                "update"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "订单管理",
+      "item": [
+        {
+          "name": "创建订单",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6InRlc3RfY29uc3VtZXIiLCJleHAiOjE3NzI2OTA3MTd9.4guc4AdF93L4249aTKMc7OIGKyVtsiA5G1YDfawCiK0",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "productId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "receiverName",
+                  "value": "李四",
+                  "type": "text"
+                },
+                {
+                  "key": "receiverPhone",
+                  "value": "13700137000",
+                  "type": "text"
+                },
+                {
+                  "key": "receiverAddress",
+                  "value": "北京市海淀区中关村大街1号",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/order/create",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "order",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "查询订单列表",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6InRlc3RfY29uc3VtZXIiLCJleHAiOjE3NzI2OTA3MTd9.4guc4AdF93L4249aTKMc7OIGKyVtsiA5G1YDfawCiK0",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:8080/order/list?userId=1&status=0&pageNum=1&pageSize=10",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "order",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "1"
+                },
+                {
+                  "key": "status",
+                  "value": "0"
+                },
+                {
+                  "key": "pageNum",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "商家更新订单状态（发货）",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cDY2NiIsImV4cCI6MTc3MjY5MDgzN30.k9dBklZpQaLUu6sRcKysQLKqU71DidgjuhIb9ieCKEw\"",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "orderId",
+                  "value": "20260304140531540491",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "2",
+                  "type": "text"
+                },
+                {
+                  "key": "logisticsNo",
+                  "value": "SF1234567899",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/order/updateStatus",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "order",
+                "updateStatus"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "申请退款",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6InRlc3RfY29uc3VtZXIiLCJleHAiOjE3NzI2OTI2MDh9.ogzvdh_cxqwbkaqyZE4yI-Zovr-M8vy3uaUj5qG0NzY",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "orderId",
+                  "value": "20260304140531540491",
+                  "type": "text"
+                },
+                {
+                  "key": "reason",
+                  "value": "不想要了",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/order/refund",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "order",
+                "refund"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "管理员审核退款申请",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cHJvb3QiLCJleHAiOjE3NzI2OTQwNjB9.B0VBmWfWJROsAAdSI1uUbOswIOvioPv8rlXGCG6p2mw\"",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "applyId",
+                  "value": "2",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "rejectReason",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/refund/audit",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "refund",
+                "audit"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "查询退款申请列表",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cHJvb3QiLCJleHAiOjE3NzI1NDEyNjZ9.VQAY0yjqk6jo4Az7TKrb3LHSRyCbQw2rzFoeFL1Wvjk",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:8080/refund/list?userId=1&orderId=20260302134434639927&status=1&pageNum=1&pageSize=10",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "refund",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "1"
+                },
+                {
+                  "key": "orderId",
+                  "value": "20260302134434639927"
+                },
+                {
+                  "key": "status",
+                  "value": "1"
+                },
+                {
+                  "key": "pageNum",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "确认收货",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6InRlc3RfY29uc3VtZXIiLCJleHAiOjE3NzI2OTU0MjJ9.x0MmmbhdoidOkUAS9_-tbTenq3nH0SQjN4I9xwEV9WQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "orderId",
+                  "value": "20260302134434639927",
+                  "type": "text",
+                  "uuid": "24a4499f-fce3-49e7-b39c-72bc8f0605e0"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/order/confirmReceipt",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "order",
+                "confirmReceipt"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "支付管理",
+      "item": [
+        {
+          "name": "订单支付",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6InRlc3RfY29uc3VtZXIiLCJleHAiOjE3NzI1NTAwMzJ9.eNaWIV93t56c32OIdWzT3fInHtaJKFOBy7LwC8qNVrg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "orderId",
+                  "value": "20260302144438755052",
+                  "type": "text"
+                },
+                {
+                  "key": "payType",
+                  "value": "alipay",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/pay/payOrder",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "pay",
+                "payOrder"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "查询支付记录",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6InRlc3RfY29uc3VtZXIiLCJleHAiOjE3NzI1NTA2NTB9.C8TFa_AiDiKYgHBk28B4viINZV-K5m_G1L-UYsWnfCA",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:8080/pay/record?orderId=20260302144438755052",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "pay",
+                "record"
+              ],
+              "query": [
+                {
+                  "key": "orderId",
+                  "value": "20260302144438755052"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "购物车",
+      "item": [
+        {
+          "name": "添加商品到购物车",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6InRlc3RfY29uc3VtZXIiLCJleHAiOjE3NzI1NTYyMjB9.Qb3KTiKS6I31o1_sDzx1Fq1bVGIYG8S8CECcg9Gz5Ss",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "userId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "productId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "1",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/cart/add",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cart",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "查询购物车列表",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6InRlc3RfY29uc3VtZXIiLCJleHAiOjE3NzI1NTY3NzZ9.zofuuR6iscAFXhGeG7g1X5UNBD8PbpDB0wVh9N0-N8k",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:8080/cart/list?userId=1",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cart",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "修改购物车商品数量",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6InRlc3RfY29uc3VtZXIiLCJleHAiOjE3NzI1NTcxMjl9.MH1MIsD7J_ewPRv-ugvsdW6KcWKnoakAhpL44644p4U",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "cartId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "5",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/cart/update",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cart",
+                "update"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "删除购物车商品",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6InRlc3RfY29uc3VtZXIiLCJleHAiOjE3NzI1NTk0MjB9.zPdlWLuAxEVuA0vzmZPMhE1TbyMtVWPu73UjnKH7ceA",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "cartId",
+                  "value": "1",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:8080/cart/delete",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cart",
+                "delete"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "系统统计",
+      "item": [
+        {
+          "name": "管理员查询平台数据概览",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cHJvb3QiLCJleHAiOjE3NzI1NjEyOTB9.MRg38S3kdJ4q5MoTABa1WGOwgtNPVFImd5LgI2QLoak",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:8080/statistics/overview",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "statistics",
+                "overview"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "商家查询店铺经营数据",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Imd4cDY2NiIsImV4cCI6MTc3MjU2MjA4MX0.Oac0w-Veuiai5vOGZwDrqvTmZ7bjPL71rK2F5QGT5wg\"",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://localhost:8080/statistics/merchant?merchantId=1&startTime=2026-02-01&endTime=2026-03-28",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "statistics",
+                "merchant"
+              ],
+              "query": [
+                {
+                  "key": "merchantId",
+                  "value": "1"
+                },
+                {
+                  "key": "startTime",
+                  "value": "2026-02-01"
+                },
+                {
+                  "key": "endTime",
+                  "value": "2026-03-28"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

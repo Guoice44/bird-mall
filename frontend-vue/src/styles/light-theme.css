@@ -1,0 +1,1212 @@
+/* ==========================================================================
+   亮色主题
+   --------------------------------------------------------------------------
+   与登录页共用同一个 html[data-theme] 状态：
+   - 暗色：近黑底 + 冰蓝极光 + 玻璃卡片
+   - 亮色：冷白底 + 淡蓝光晕 + 白色玻璃卡片
+   组件里的深色硬编码在这里统一覆盖，避免逐页重写。
+   ========================================================================== */
+
+html[data-theme='light'] {
+  --brand: #2563eb;
+  --brand-dark: #1d4ed8;
+  --brand-soft: rgba(37, 99, 235, 0.1);
+  --gold: #8a641f;
+  --gold-soft: rgba(138, 100, 31, 0.1);
+
+  --ink: #080b12;
+  --ink-2: rgba(8, 11, 18, 0.68);
+  --ink-3: rgba(8, 11, 18, 0.46);
+  --ink-4: rgba(8, 11, 18, 0.24);
+
+  --line: rgba(8, 11, 18, 0.1);
+  --line-strong: rgba(8, 11, 18, 0.18);
+  --bg: #f4f7fb;
+  --bg-deep: #e9eef6;
+  --surface: rgba(255, 255, 255, 0.72);
+
+  --success: #167a4b;
+  --warning: #a16207;
+  --info: #456078;
+
+  --shadow-sm: 0 1px 2px rgba(10, 20, 40, 0.06);
+  --shadow-md: 0 18px 44px rgba(10, 20, 40, 0.08);
+  --shadow-lg: 0 32px 80px rgba(10, 20, 40, 0.12);
+
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #5b8def;
+  --el-color-primary-light-5: #8fb2f5;
+  --el-color-primary-light-7: #c3d6fa;
+  --el-color-primary-light-9: #eaf1fe;
+  --el-color-primary-dark-2: #1d4ed8;
+  --el-text-color-primary: #080b12;
+  --el-text-color-regular: rgba(8, 11, 18, 0.68);
+  --el-text-color-secondary: rgba(8, 11, 18, 0.46);
+  --el-border-color: rgba(8, 11, 18, 0.1);
+  --el-border-color-light: rgba(8, 11, 18, 0.08);
+  --el-fill-color-blank: #ffffff;
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #ffffff;
+  --el-fill-color-light: rgba(8, 11, 18, 0.04);
+  --el-mask-color: rgba(8, 11, 18, 0.35);
+}
+
+html[data-theme='light'] body {
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 700px at 72% -8%, rgba(37, 99, 235, 0.12), transparent 62%),
+    radial-gradient(900px 600px at 8% 16%, rgba(255, 255, 255, 0.9), transparent 55%),
+    var(--bg);
+}
+
+html[data-theme='light'] ::selection {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: rgba(8, 11, 18, 0.2);
+  background-clip: padding-box;
+}
+
+/* ------------------------------ 通用组件 ------------------------------ */
+html[data-theme='light'] .card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.72)),
+    #ffffff;
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(18px) saturate(120%);
+}
+
+html[data-theme='light'] .btn-primary {
+  background: #080b12;
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(8, 11, 18, 0.16);
+}
+
+html[data-theme='light'] .btn-primary:hover {
+  background: #1a1f2b;
+}
+
+html[data-theme='light'] .btn-brand {
+  background: linear-gradient(135deg, #080b12, #1a2436);
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(8, 11, 18, 0.16);
+}
+
+html[data-theme='light'] .btn-brand:hover {
+  background: linear-gradient(135deg, #1a1f2b, #25344c);
+}
+
+html[data-theme='light'] .btn-outline {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+html[data-theme='light'] .btn-outline:hover {
+  border-color: rgba(37, 99, 235, 0.55);
+  color: #1d4ed8;
+}
+
+html[data-theme='light'] .btn-ghost {
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .btn-ghost:hover {
+  background: rgba(8, 11, 18, 0.05);
+  color: var(--ink);
+}
+
+html[data-theme='light'] .tag {
+  background: rgba(8, 11, 18, 0.04);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .tag-brand {
+  background: rgba(37, 99, 235, 0.09);
+  border-color: rgba(37, 99, 235, 0.16);
+  color: #1d4ed8;
+}
+
+html[data-theme='light'] .tag-gold {
+  background: rgba(138, 100, 31, 0.09);
+  border-color: rgba(138, 100, 31, 0.14);
+  color: #8a641f;
+}
+
+html[data-theme='light'] .price {
+  color: #1d4ed8;
+  text-shadow: none;
+}
+
+html[data-theme='light'] .section-title::before {
+  background: linear-gradient(180deg, #080b12, #2563eb);
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.35);
+}
+
+html[data-theme='light'] .section-sub {
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .link-more {
+  color: var(--ink-2);
+  border-color: var(--line-strong);
+}
+
+html[data-theme='light'] .link-more:hover {
+  color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+html[data-theme='light'] .empty-mark {
+  background: radial-gradient(circle at 32% 28%, #ffffff, #eef3f9);
+  border-color: var(--line-strong);
+  color: var(--ink-3);
+  box-shadow: none;
+}
+
+html[data-theme='light'] .pager button {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .pager button:hover:not(:disabled) {
+  border-color: rgba(37, 99, 235, 0.5);
+  color: #1d4ed8;
+}
+
+html[data-theme='light'] .pager button.active {
+  background: #080b12;
+  border-color: #080b12;
+  color: #ffffff;
+}
+
+html[data-theme='light'] .field input,
+html[data-theme='light'] .field textarea {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+html[data-theme='light'] .field input::placeholder,
+html[data-theme='light'] .field textarea::placeholder {
+  color: var(--ink-4);
+}
+
+html[data-theme='light'] .field input:focus,
+html[data-theme='light'] .field textarea:focus {
+  border-color: rgba(37, 99, 235, 0.55);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+html[data-theme='light'] .skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(8, 11, 18, 0.04) 25%,
+    rgba(8, 11, 18, 0.08) 37%,
+    rgba(8, 11, 18, 0.04) 63%
+  );
+  background-size: 400% 100%;
+}
+
+/* ------------------------------ 顶部导航 ------------------------------ */
+html[data-theme='light'] .site-header {
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom-color: var(--line);
+}
+
+html[data-theme='light'] .topline {
+  border-bottom-color: rgba(8, 11, 18, 0.06);
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .topline-links a:hover {
+  color: var(--ink);
+}
+
+html[data-theme='light'] .brand-mark {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: var(--line-strong);
+  color: #080b12;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme='light'] .brand-text strong {
+  color: #080b12;
+}
+
+html[data-theme='light'] .brand-text small {
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .nav {
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .nav a:hover,
+html[data-theme='light'] .nav a.active {
+  color: #080b12;
+}
+
+html[data-theme='light'] .nav a::after {
+  background: #080b12;
+  box-shadow: none;
+}
+
+html[data-theme='light'] .search {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--line);
+}
+
+html[data-theme='light'] .search:focus-within {
+  border-color: rgba(37, 99, 235, 0.5);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+}
+
+html[data-theme='light'] .search input {
+  color: #080b12;
+}
+
+html[data-theme='light'] .search input::placeholder {
+  color: var(--ink-4);
+}
+
+html[data-theme='light'] .search-btn {
+  background: #080b12;
+  color: #ffffff;
+}
+
+html[data-theme='light'] .search-btn:hover {
+  background: #1a1f2b;
+}
+
+html[data-theme='light'] .cart-link {
+  color: #080b12;
+}
+
+html[data-theme='light'] .cart-link:hover {
+  background: rgba(8, 11, 18, 0.05);
+}
+
+html[data-theme='light'] .badge {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+html[data-theme='light'] .user-btn:hover {
+  background: rgba(8, 11, 18, 0.04);
+  border-color: var(--line);
+}
+
+html[data-theme='light'] .avatar-fallback {
+  background: linear-gradient(135deg, #dbe9ff, #c3d9fb);
+  color: #123a72;
+}
+
+html[data-theme='light'] .username {
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .menu {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: var(--line);
+  box-shadow: var(--shadow-md);
+}
+
+html[data-theme='light'] .menu-item {
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .menu-item:hover {
+  background: rgba(8, 11, 18, 0.05);
+  color: var(--ink);
+}
+
+html[data-theme='light'] .menu-item.danger {
+  color: #b42318;
+}
+
+html[data-theme='light'] .theme-switch {
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .theme-switch:hover {
+  background: rgba(8, 11, 18, 0.05);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+/* ------------------------------ 页脚 ------------------------------ */
+html[data-theme='light'] .site-footer {
+  background: rgba(255, 255, 255, 0.62);
+  border-top-color: var(--line);
+}
+
+html[data-theme='light'] .promise {
+  border-bottom-color: var(--line);
+}
+
+html[data-theme='light'] .promise-index {
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .promise-item p {
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .footer-brand .brand-mark {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--line-strong);
+  color: #080b12;
+}
+
+html[data-theme='light'] .footer-brand p {
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .footer-brand .meta {
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .footer-links {
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .footer-links h4 {
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .footer-links a:hover {
+  color: #1d4ed8;
+}
+
+html[data-theme='light'] .footer-bottom {
+  border-top-color: var(--line);
+  color: var(--ink-3);
+}
+
+/* ------------------------------ 首页 ------------------------------ */
+html[data-theme='light'] .category-rail {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.7)),
+    #ffffff;
+  border-color: var(--line);
+}
+
+html[data-theme='light'] .rail-head {
+  border-bottom-color: var(--line);
+}
+
+html[data-theme='light'] .rail-list a:hover {
+  background: rgba(8, 11, 18, 0.04);
+}
+
+html[data-theme='light'] .rail-name {
+  color: #080b12;
+}
+
+html[data-theme='light'] .rail-children {
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .rail-more {
+  color: #1d4ed8;
+  border-top-color: var(--line);
+}
+
+html[data-theme='light'] .banner {
+  border-color: var(--line);
+  box-shadow: var(--shadow-md);
+}
+
+html[data-theme='light'] .slide.tone-ink {
+  background:
+    radial-gradient(620px 340px at 76% 24%, rgba(255, 255, 255, 0.9), transparent 64%),
+    linear-gradient(128deg, #eef5ff 0%, #dce9f9 55%, #c7dbf3 100%);
+  color: #0b1220;
+}
+
+html[data-theme='light'] .slide.tone-warm {
+  background:
+    radial-gradient(560px 300px at 80% 20%, rgba(255, 255, 255, 0.8), transparent 60%),
+    linear-gradient(128deg, #f7f3ee 0%, #efe6da 58%, #e5d6c6 100%);
+  color: #2a2118;
+}
+
+html[data-theme='light'] .slide.tone-cool {
+  background:
+    radial-gradient(560px 300px at 22% 80%, rgba(255, 255, 255, 0.75), transparent 62%),
+    linear-gradient(128deg, #eef6fc 0%, #dbeaf7 58%, #c9dcec 100%);
+  color: #0e2338;
+}
+
+html[data-theme='light'] .slide .slide-cta {
+  background: #080b12;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(8, 11, 18, 0.18);
+}
+
+html[data-theme='light'] .art-card {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(8, 11, 18, 0.12);
+  color: #080b12;
+  box-shadow: 0 20px 40px rgba(20, 40, 70, 0.16);
+}
+
+html[data-theme='light'] .art-card .art-label {
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .dots button {
+  background: rgba(8, 11, 18, 0.22);
+}
+
+html[data-theme='light'] .dots button.active,
+html[data-theme='light'] .slide.tone-warm .dots button.active,
+html[data-theme='light'] .slide.tone-cool .dots button.active {
+  background: #080b12;
+  box-shadow: none;
+}
+
+html[data-theme='light'] .avatar-lg {
+  background: linear-gradient(135deg, #dbe9ff, #c3d9fb);
+  border-color: var(--line);
+  color: #123a72;
+}
+
+html[data-theme='light'] .quick-actions a {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: var(--line);
+}
+
+html[data-theme='light'] .quick-actions a:hover {
+  background: rgba(37, 99, 235, 0.06);
+  border-color: rgba(37, 99, 235, 0.28);
+}
+
+html[data-theme='light'] .quick-actions small {
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .cat-tile {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.7)),
+    #ffffff;
+  border-color: var(--line);
+}
+
+html[data-theme='light'] .cat-tile:hover {
+  border-color: rgba(37, 99, 235, 0.3);
+}
+
+html[data-theme='light'] .tile-icon {
+  background: rgba(8, 11, 18, 0.04);
+}
+
+html[data-theme='light'] .tone-0 .tile-icon {
+  background: #e8f0ff;
+}
+
+html[data-theme='light'] .tone-1 .tile-icon {
+  background: #e9f5ee;
+}
+
+html[data-theme='light'] .tone-2 .tile-icon {
+  background: #f5efe4;
+}
+
+html[data-theme='light'] .tone-3 .tile-icon {
+  background: #eaf1f8;
+}
+
+html[data-theme='light'] .tile-name {
+  color: #080b12;
+}
+
+html[data-theme='light'] .tile-desc {
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .feature-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.75)),
+    #ffffff;
+  border-color: var(--line);
+}
+
+html[data-theme='light'] .feature-card:hover {
+  border-color: rgba(37, 99, 235, 0.3);
+}
+
+html[data-theme='light'] .feature-body h3 {
+  color: #080b12;
+}
+
+html[data-theme='light'] .feature-body p {
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .feature-index {
+  color: #2563eb;
+}
+
+html[data-theme='light'] .feature-link {
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .chip {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .chip:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+html[data-theme='light'] .editorial {
+  background:
+    radial-gradient(520px 320px at 90% 10%, rgba(37, 99, 235, 0.1) 0%, rgba(37, 99, 235, 0) 70%),
+    rgba(255, 255, 255, 0.72);
+  border-color: var(--line);
+  color: #080b12;
+}
+
+html[data-theme='light'] .editorial-copy p {
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .editorial-grid {
+  border-left-color: var(--line);
+}
+
+html[data-theme='light'] .value-item span {
+  color: #1d4ed8;
+}
+
+html[data-theme='light'] .value-item p {
+  color: var(--ink-3);
+}
+
+/* ------------------------------ 商品卡片 ------------------------------ */
+html[data-theme='light'] .product-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.78)),
+    #ffffff;
+  border-color: var(--line);
+}
+
+html[data-theme='light'] .product-card:hover {
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: var(--shadow-lg);
+}
+
+html[data-theme='light'] .low-stock {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: var(--line);
+  color: #080b12;
+}
+
+html[data-theme='light'] .fav {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .fav:hover {
+  background: #ffffff;
+  color: #080b12;
+}
+
+html[data-theme='light'] .fav.active {
+  color: #2563eb;
+}
+
+html[data-theme='light'] .quick-add {
+  background: #080b12;
+  color: #ffffff;
+}
+
+html[data-theme='light'] .quick-add:hover {
+  background: #1a1f2b;
+}
+
+html[data-theme='light'] .store,
+html[data-theme='light'] .name,
+html[data-theme='light'] .category {
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .name {
+  color: #080b12;
+}
+
+html[data-theme='light'] .category {
+  border-color: var(--line);
+}
+
+/* ------------------------------ 商品列表 ------------------------------ */
+html[data-theme='light'] .filter-item {
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .filter-item:hover {
+  background: rgba(8, 11, 18, 0.04);
+}
+
+html[data-theme='light'] .filter-item.active {
+  background: #080b12;
+  color: #ffffff;
+}
+
+html[data-theme='light'] .filter-child {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--line);
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .filter-child.active {
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.08);
+  color: #1d4ed8;
+}
+
+html[data-theme='light'] .toolbar-search {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--line);
+  color: #080b12;
+}
+
+html[data-theme='light'] .toolbar-search::placeholder {
+  color: var(--ink-4);
+}
+
+html[data-theme='light'] .toolbar-search:focus {
+  border-color: rgba(37, 99, 235, 0.5);
+  background: #ffffff;
+}
+
+/* ------------------------------ 商品详情 ------------------------------ */
+html[data-theme='light'] .thumb {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--line);
+}
+
+html[data-theme='light'] .thumb.active {
+  border-color: #2563eb;
+}
+
+html[data-theme='light'] .store-badge {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .price-panel {
+  background:
+    radial-gradient(420px 200px at 90% 0%, rgba(37, 99, 235, 0.1), transparent 65%),
+    rgba(255, 255, 255, 0.82);
+  border-color: rgba(37, 99, 235, 0.16);
+}
+
+html[data-theme='light'] .stepper {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--line-strong);
+}
+
+html[data-theme='light'] .stepper button {
+  background: transparent;
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .stepper input {
+  background: transparent;
+  color: #080b12;
+  border-color: var(--line);
+}
+
+html[data-theme='light'] .spec-row {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+html[data-theme='light'] .tab-head button {
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .tab-head button.active {
+  color: #080b12;
+}
+
+/* ------------------------------ 购物车 ------------------------------ */
+html[data-theme='light'] .check {
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .check .box {
+  background: #ffffff;
+  border-color: var(--line-strong);
+}
+
+html[data-theme='light'] .check.checked .box {
+  background: #080b12;
+  border-color: #080b12;
+}
+
+html[data-theme='light'] .check.checked .box::after {
+  color: #ffffff;
+}
+
+html[data-theme='light'] .stepper {
+  background: #ffffff;
+}
+
+html[data-theme='light'] .cart-foot {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--line);
+  box-shadow: var(--shadow-md);
+}
+
+html[data-theme='light'] .summary {
+  color: var(--ink-3);
+}
+
+/* ------------------------------ 结算 ------------------------------ */
+html[data-theme='light'] .address-card {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--line);
+  color: #080b12;
+}
+
+html[data-theme='light'] .address-card.active {
+  border-color: rgba(37, 99, 235, 0.55);
+  background: rgba(37, 99, 235, 0.05);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+html[data-theme='light'] .address-form {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: var(--line);
+}
+
+html[data-theme='light'] .pay-method {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--line);
+  color: #080b12;
+}
+
+html[data-theme='light'] .pay-method.active {
+  border-color: rgba(37, 99, 235, 0.55);
+  background: rgba(37, 99, 235, 0.05);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+html[data-theme='light'] .pay-icon.ali {
+  background: #e8f1fb;
+  color: #1677ff;
+}
+
+html[data-theme='light'] .pay-icon.wx {
+  background: #e9f7ec;
+  color: #1aad19;
+}
+
+html[data-theme='light'] .radio {
+  border-color: var(--line-strong);
+}
+
+html[data-theme='light'] .radio.checked {
+  border-color: #2563eb;
+  background: radial-gradient(circle at center, #2563eb 0 45%, #ffffff 50% 100%);
+}
+
+/* ------------------------------ 订单 ------------------------------ */
+html[data-theme='light'] .status-tabs button {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .status-tabs button.active {
+  background: #080b12;
+  border-color: #080b12;
+  color: #ffffff;
+}
+
+html[data-theme='light'] .order-head {
+  background: rgba(8, 11, 18, 0.035);
+  border-bottom-color: var(--line);
+}
+
+html[data-theme='light'] .store {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--line);
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .status-0 {
+  background: #fdecea;
+  color: #b42318;
+}
+
+html[data-theme='light'] .status-1 {
+  background: #fff4e2;
+  color: #a16207;
+}
+
+html[data-theme='light'] .status-2 {
+  background: #e9f1ec;
+  color: #167a4b;
+}
+
+html[data-theme='light'] .status-3 {
+  background: #eef1f4;
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .status-4 {
+  background: #f1eeea;
+  color: var(--ink-3);
+}
+
+/* ------------------------------ 个人中心 ------------------------------ */
+html[data-theme='light'] .avatar-fallback {
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .avatar-url {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--line);
+  color: #080b12;
+}
+
+html[data-theme='light'] .avatar-url::placeholder {
+  color: var(--ink-4);
+}
+
+html[data-theme='light'] .side-nav button {
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .side-nav button:hover {
+  background: rgba(8, 11, 18, 0.04);
+}
+
+html[data-theme='light'] .side-nav button.active {
+  background: #080b12;
+  color: #ffffff;
+}
+
+html[data-theme='light'] .info-item,
+html[data-theme='light'] .address-item,
+html[data-theme='light'] .address-form {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--line);
+}
+
+html[data-theme='light'] .address-item.active {
+  border-color: rgba(37, 99, 235, 0.55);
+}
+
+html[data-theme='light'] .address-form {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+/* ------------------------------ 支付弹窗 ------------------------------ */
+html[data-theme='light'] .pay-mask {
+  background: rgba(8, 11, 18, 0.42);
+}
+
+html[data-theme='light'] .pay-panel {
+  background: #ffffff;
+  border-color: var(--line);
+  box-shadow: 0 40px 90px rgba(10, 20, 40, 0.22);
+}
+
+html[data-theme='light'] .close {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--line);
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .close:hover {
+  background: rgba(8, 11, 18, 0.05);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+html[data-theme='light'] .amount {
+  background:
+    radial-gradient(420px 200px at 90% 0%, rgba(37, 99, 235, 0.1), transparent 65%),
+    rgba(255, 255, 255, 0.85);
+  border-color: rgba(37, 99, 235, 0.16);
+}
+
+html[data-theme='light'] .method {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--line);
+  color: #080b12;
+}
+
+html[data-theme='light'] .method.active {
+  border-color: rgba(37, 99, 235, 0.55);
+  background: rgba(37, 99, 235, 0.05);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+html[data-theme='light'] .method-icon.ali {
+  background: #e8f1fb;
+  color: #1677ff;
+}
+
+html[data-theme='light'] .method-icon.wx {
+  background: #e9f7ec;
+  color: #1aad19;
+}
+
+html[data-theme='light'] .radio.checked {
+  border-color: #2563eb;
+  background: radial-gradient(circle at center, #2563eb 0 45%, #ffffff 50% 100%);
+}
+
+/* ------------------------------ 空状态 ------------------------------ */
+html[data-theme='light'] .empty-state .mark {
+  background: radial-gradient(circle at 32% 28%, #ffffff, #eef3f9);
+  border-color: var(--line);
+  color: var(--ink-3);
+}
+
+/* ------------------------------ 全局背景 ------------------------------ */
+html[data-theme='light'] .global-aurora {
+  opacity: 0.78;
+}
+
+html[data-theme='light'] .global-veil {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(244, 247, 251, 0) 0%,
+      rgba(244, 247, 251, 0.08) 28%,
+      rgba(244, 247, 251, 0.52) 62%,
+      rgba(244, 247, 251, 0.94) 100%
+    );
+}
+
+/* ------------------------------ Element Plus ------------------------------ */
+html[data-theme='light'] .el-button--primary {
+  --el-button-bg-color: #2563eb;
+  --el-button-border-color: #2563eb;
+  --el-button-text-color: #ffffff;
+  --el-button-hover-bg-color: #1d4ed8;
+  --el-button-hover-border-color: #1d4ed8;
+  --el-button-hover-text-color: #ffffff;
+}
+
+html[data-theme='light'] .el-card {
+  background: rgba(255, 255, 255, 0.84);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+html[data-theme='light'] .el-table {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: rgba(8, 11, 18, 0.04);
+  --el-table-header-text-color: var(--ink-2);
+  --el-table-text-color: var(--ink-2);
+  --el-table-row-hover-bg-color: rgba(37, 99, 235, 0.06);
+}
+
+html[data-theme='light'] .el-dialog {
+  background: #ffffff;
+  border-color: var(--line);
+  box-shadow: var(--shadow-lg);
+}
+
+html[data-theme='light'] .el-input__wrapper,
+html[data-theme='light'] .el-textarea__inner {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px var(--line-strong) inset;
+}
+
+html[data-theme='light'] .el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.55) inset;
+}
+
+html[data-theme='light'] .el-input__inner,
+html[data-theme='light'] .el-textarea__inner {
+  color: #080b12;
+}
+
+html[data-theme='light'] .el-input__inner::placeholder,
+html[data-theme='light'] .el-textarea__inner::placeholder {
+  color: var(--ink-4);
+}
+
+/* ------------------------------ 后台 ------------------------------ */
+html[data-theme='light'] #app .dashboard-container {
+  background: transparent !important;
+  color: var(--ink) !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .el-card,
+html[data-theme='light'] #app .dashboard-container .dashboard-card,
+html[data-theme='light'] #app .dashboard-container .overview-card,
+html[data-theme='light'] #app .dashboard-container .stat-card,
+html[data-theme='light'] #app .dashboard-container .info-card,
+html[data-theme='light'] #app .dashboard-container .merchant-info-card,
+html[data-theme='light'] #app .dashboard-container .product-card,
+html[data-theme='light'] #app .dashboard-container .order-card,
+html[data-theme='light'] #app .dashboard-container .refund-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.78)),
+    #ffffff !important;
+  border-color: var(--line) !important;
+  color: #080b12 !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .card-title,
+html[data-theme='light'] #app .dashboard-container .card-subtitle,
+html[data-theme='light'] #app .dashboard-container h1,
+html[data-theme='light'] #app .dashboard-container h2,
+html[data-theme='light'] #app .dashboard-container h3,
+html[data-theme='light'] #app .dashboard-container h4 {
+  color: #080b12 !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .overview-card-title,
+html[data-theme='light'] #app .dashboard-container .stat-label,
+html[data-theme='light'] #app .dashboard-container .empty-state,
+html[data-theme='light'] #app .dashboard-container .el-descriptions__label {
+  color: var(--ink-3) !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .overview-card-value,
+html[data-theme='light'] #app .dashboard-container .stat-value {
+  color: #080b12 !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .el-table,
+html[data-theme='light'] #app .dashboard-container .el-table__inner-wrapper,
+html[data-theme='light'] #app .dashboard-container .el-table tr,
+html[data-theme='light'] #app .dashboard-container .el-table td.el-table__cell {
+  background: transparent !important;
+  color: var(--ink-2) !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .el-table th.el-table__cell {
+  background: rgba(8, 11, 18, 0.04) !important;
+  color: var(--ink-2) !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
+  background: rgba(37, 99, 235, 0.06) !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .el-input__wrapper,
+html[data-theme='light'] #app .dashboard-container .el-textarea__inner,
+html[data-theme='light'] #app .dashboard-container .el-select__wrapper {
+  background: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 0 0 1px var(--line-strong) inset !important;
+  color: #080b12 !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .el-input__inner,
+html[data-theme='light'] #app .dashboard-container .el-textarea__inner,
+html[data-theme='light'] #app .dashboard-container .el-select__placeholder {
+  color: #080b12 !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .el-dialog,
+html[data-theme='light'] #app .dashboard-container .el-message-box {
+  background: #ffffff !important;
+  border-color: var(--line) !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .el-dialog__title,
+html[data-theme='light'] #app .dashboard-container .el-message-box__title {
+  color: #080b12 !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .el-form-item__label {
+  color: var(--ink-2) !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .el-tabs__item {
+  color: var(--ink-3) !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .el-tabs__item.is-active {
+  color: #080b12 !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .user-dropdown {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-color: var(--line) !important;
+  color: #080b12 !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .user-dropdown .username {
+  color: var(--ink-2) !important;
+}
+
+html[data-theme='light'] #app .dashboard-container .overview-card-icon,
+html[data-theme='light'] #app .dashboard-container .stat-icon {
+  background: rgba(37, 99, 235, 0.09) !important;
+  color: #1d4ed8 !important;
+  border-color: rgba(37, 99, 235, 0.14) !important;
+}
+
+
+/* ------------------------------ 后台控制台顶栏 ------------------------------ */
+html[data-theme='light'] .console-bar {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.76)),
+    #ffffff;
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-theme='light'] .console-bar .mark {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--line-strong);
+  color: #080b12;
+}
+
+html[data-theme='light'] .console-bar .copy strong {
+  color: #080b12;
+}
+
+html[data-theme='light'] .console-bar .copy small {
+  color: var(--ink-3);
+}
+
+html[data-theme='light'] .console-btn {
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+html[data-theme='light'] .console-btn:hover {
+  background: rgba(8, 11, 18, 0.05);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+html[data-theme='light'] .console-btn.danger {
+  color: #b42318;
+}
+
+html[data-theme='light'] .console-btn.danger:hover {
+  background: rgba(180, 35, 24, 0.06);
+  border-color: rgba(180, 35, 24, 0.18);
+  color: #b42318;
+}

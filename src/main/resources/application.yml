@@ -1,0 +1,89 @@
+# ============================================================
+# 电商平台 - 主配置文件
+# 说明：敏感项全部支持环境变量覆盖，避免把密码写死在仓库里
+# ============================================================
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: ecommerce-platform
+
+  # ---------- 数据源 ----------
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/ecommerce_platform?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&connectTimeout=5000}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 5000
+
+  # ---------- JSON 序列化 ----------
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+  # ---------- 文件上传 ----------
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 20MB
+
+  # ---------- 邮件（找回密码验证码，QQ 邮箱 SMTP） ----------
+  # password 填的是 QQ 邮箱的「SMTP 授权码」，不是邮箱登录密码；
+  # 未配置 MAIL_AUTH_CODE 时系统进入开发模式：验证码打印在后端日志里，便于本地演示。
+  mail:
+    host: ${MAIL_HOST:smtp.qq.com}
+    port: ${MAIL_PORT:465}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_AUTH_CODE:}
+    default-encoding: UTF-8
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.ssl.enable: true
+      mail.smtp.connectiontimeout: 8000
+      mail.smtp.timeout: 8000
+      mail.smtp.writetimeout: 8000
+
+  # ---------- MyBatis-Plus ----------
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    # 生产环境建议改为 org.apache.ibatis.logging.nologging.NoLoggingImpl
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+# ---------- 业务自定义配置 ----------
+app:
+  jwt:
+    # HS256 要求密钥长度 >= 32 字节
+    secret: ${JWT_SECRET:shiguang-select-ecommerce-platform-jwt-secret-key-2026}
+    expire-hours: ${JWT_EXPIRE_HOURS:24}
+  upload:
+    # 图片保存的物理目录
+    dir: ${UPLOAD_DIR:D:/uploads}
+    # 对外访问前缀（相对路径，前端通过 Vite/Nginx 代理即可访问）
+    url-prefix: /uploads
+    max-size-mb: 5
+  cors:
+    # 允许跨域的前端来源，多个用英文逗号分隔；支持通配符（如 http://192.168.*:5173）
+    # 默认 * 表示允许任意来源：本项目鉴权使用 Authorization 头而非 Cookie，
+    # 开发/演示阶段（localhost、局域网 IP、内网穿透）都能直接访问；生产环境建议改成具体域名。
+    allowed-origins: ${CORS_ORIGINS:*}
+  mail:
+    # 发件人邮箱（与 spring.mail.username 保持一致，建议通过 MAIL_USERNAME 环境变量配置）
+    sender: ${MAIL_USERNAME:}
+    # SMTP 授权码；为空时自动进入开发模式（验证码只打印到日志）
+    auth-code: ${MAIL_AUTH_CODE:}
+    # 验证码有效期（分钟）、重发间隔（秒）、最大错误次数
+    code-ttl-minutes: 10
+    resend-seconds: 60
+    max-attempts: 5

@@ -1,0 +1,102 @@
+# ============================================================
+# 小鸟购物系统 · 忽略规则
+# 目标：仓库里只保留源码、脚本、文档与截图
+# ============================================================
+
+# ---------- Java / Maven ----------
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+*.class
+*.jar
+*.war
+*.ear
+dependency-reduced-pom.xml
+.mvn/wrapper/maven-wrapper.properties.bak
+
+# ---------- 构建产物 / 运行日志 ----------
+*.log
+logs/
+run/
+dist/
+build/
+frontend-vue/dist/
+backend-*.log
+frontend-*.log
+backend_live.log
+
+# ---------- Node / 前端 ----------
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+.vite/
+frontend-vue/dist/
+frontend-vue/.vite/
+.eslintcache
+*.tsbuildinfo
+
+# ---------- IDE ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+.apt_generated
+.springBeans
+.sts4-cache
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# ---------- 系统文件 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# ---------- 本地环境与密钥 ----------
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.properties
+application-dev.yml
+application-prod.yml
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+!docs/**/*.pem
+
+# ---------- 上传目录（运行期生成） ----------
+uploads/
+.mysql-temp/
+.ui-check/
+
+# ---------- 个人资料 / 本机草稿（不参与开源） ----------
+backup-*/
+big-event/
+*.docx
+*.doc
+*.pdf
+
+# 含真实姓名/手机号的本地数据库导出，禁止入库
+sql/legacy/*dump*.sql
+sql/legacy/*.dump
+
+# Spring Initializr 生成的占位说明与根目录杂项
+HELP.md
+/package.json
+/package-lock.json
+/background.jpg

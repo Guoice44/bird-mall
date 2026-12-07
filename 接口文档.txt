@@ -1,0 +1,762 @@
+基于 Vue+SpringBoot 电子商务平台后端接口文档（完整版）
+版本：V2.0开发语言：Java框架：SpringBoot + MyBatis数据库：MySQL接口风格：RESTful
+一、接口通用规范
+1. 基础路径
+所有接口的基础路径统一为：http://localhost:8080/api
+2. 请求头规范
+需要权限验证的接口，请求头必须携带Token参数：
+plaintext
+Authorization: Bearer {token}
+3. 响应数据格式
+所有接口返回数据格式统一，包含状态码、提示信息和数据体：
+json
+{
+  "code": 200,  // 200成功  400失败  401未授权  403权限不足 500服务器异常
+  "msg": "操作成功",
+  "data": {}
+}
+二、用户与权限管理模块
+1. 用户登录
+接口地址：/user/login
+请求方式：POST
+是否需要 Token：否
+请求参数
+表格
+参数名	类型	必填	说明
+username	String	是	用户名
+password	String	是	密码
+响应示例
+json
+{
+  "code": 200,
+  "msg": "登录成功",
+  "data": {
+    "token": "eyJhbGciOiJIUzI1NiJ9.xxx.yyy",
+    "role": "consumer",
+    "userId": 1
+  }
+}
+2. 用户注册
+接口地址：/user/register
+请求方式：POST
+是否需要 Token：否
+请求参数
+表格
+参数名	类型	必填	说明
+username	String	是	用户名
+password	String	是	密码
+role	String	是	角色：consumer/merchant/admin
+phone	String	否	手机号
+email	String	否	邮箱
+响应示例
+json
+{
+  "code": 200,
+  "msg": "注册成功",
+  "data": null
+}
+3. 获取当前用户信息
+接口地址：/user/info
+请求方式：GET
+是否需要 Token：是
+响应示例
+json
+{
+  "code": 200,
+  "msg": "查询成功",
+  "data": {
+    "userId": 1,
+    "username": "test",
+    "role": "consumer",
+    "phone": "13800138000",
+    "email": "test@example.com"
+  }
+}
+4. 管理员禁用 / 启用用户（新增）
+接口地址：/user/updateStatus
+请求方式：POST
+是否需要 Token：是
+角色权限：admin
+请求参数
+表格
+参数名	类型	必填	说明
+userId	Long	是	用户 ID
+status	Integer	是	状态：1 正常 0 禁用
+响应示例
+json
+{
+  "code": 200,
+  "msg": "用户状态更新成功",
+  "data": null
+}
+5. 管理员查询用户列表（新增）
+接口地址：/user/list
+请求方式：GET
+是否需要 Token：是
+角色权限：admin
+请求参数（URL 传参）
+表格
+参数名	类型	必填	说明
+username	String	否	用户名关键词
+role	String	否	角色筛选：consumer/merchant/admin
+pageNum	Integer	是	页码，默认 1
+pageSize	Integer	是	每页条数，默认 10
+响应示例
+json
+{
+  "code": 200,
+  "msg": "查询成功",
+  "data": {
+    "total": 50,
+    "list": [
+      {
+        "userId": 1,
+        "username": "test",
+        "role": "consumer",
+        "phone": "13800138000",
+        "status": 1,
+        "createTime": "2026-02-01 10:00:00"
+      }
+    ]
+  }
+}
+三、商家管理模块（新增完整模块）
+1. 商家提交入驻信息
+接口地址：/merchant/submit
+请求方式：POST
+是否需要 Token：是
+角色权限：merchant
+请求参数
+表格
+参数名	类型	必填	说明
+userId	Long	是	关联用户 ID
+merchantName	String	是	店铺名称
+businessLicense	String	是	营业执照图片地址
+contactPerson	String	是	联系人姓名
+contactPhone	String	是	联系人电话
+address	String	否	店铺地址
+响应示例
+json
+{
+  "code": 200,
+  "msg": "入驻信息提交成功，等待审核",
+  "data": null
+}
+2. 管理员审核商家入驻（新增）
+接口地址：/merchant/audit
+请求方式：POST
+是否需要 Token：是
+角色权限：admin
+请求参数
+表格
+参数名	类型	必填	说明
+merchantId	Long	是	商家 ID
+auditStatus	Integer	是	审核状态：1 已通过 2 已驳回
+rejectReason	String	否	驳回原因（审核状态为 2 时必填）
+响应示例
+json
+{
+  "code": 200,
+  "msg": "审核操作成功",
+  "data": null
+}
+3. 管理员查询商家列表（新增）
+接口地址：/merchant/list
+请求方式：GET
+是否需要 Token：是
+角色权限：admin
+请求参数（URL 传参）
+表格
+参数名	类型	必填	说明
+merchantName	String	否	店铺名称关键词
+auditStatus	Integer	否	审核状态：0 待审核 1 已通过 2 已驳回
+pageNum	Integer	是	页码，默认 1
+pageSize	Integer	是	每页条数，默认 10
+响应示例
+json
+{
+  "code": 200,
+  "msg": "查询成功",
+  "data": {
+    "total": 20,
+    "list": [
+      {
+        "merchantId": 1,
+        "userId": 2,
+        "merchantName": "小米官方旗舰店",
+        "contactPerson": "张三",
+        "contactPhone": "13900139000",
+        "auditStatus": 1,
+        "createTime": "2026-02-01 10:00:00"
+      }
+    ]
+  }
+}
+4. 商家查询自身商品列表（新增）
+接口地址：/merchant/product/list
+请求方式：GET
+是否需要 Token：是
+角色权限：merchant
+请求参数（URL 传参）
+表格
+参数名	类型	必填	说明
+merchantId	Long	是	商家 ID
+status	Integer	否	商品状态：0 下架 1 待审核 2 已上架
+pageNum	Integer	是	页码，默认 1
+pageSize	Integer	是	每页条数，默认 10
+响应示例
+json
+{
+  "code": 200,
+  "msg": "查询成功",
+  "data": {
+    "total": 15,
+    "list": [
+      {
+        "productId": 1,
+        "productName": "小米手机",
+        "price": 1999.00,
+        "stock": 100,
+        "status": 2,
+        "createTime": "2026-02-02 10:00:00"
+      }
+    ]
+  }
+}
+5. 商家查询自身订单列表（新增）
+接口地址：/merchant/order/list
+请求方式：GET
+是否需要 Token：是
+角色权限：merchant
+请求参数（URL 传参）
+表格
+参数名	类型	必填	说明
+merchantId	Long	是	商家 ID
+status	Integer	否	订单状态：0 待支付 1 待发货 2 待收货 3 已完成 4 已取消
+pageNum	Integer	是	页码，默认 1
+pageSize	Integer	是	每页条数，默认 10
+响应示例
+json
+{
+  "code": 200,
+  "msg": "查询成功",
+  "data": {
+    "total": 30,
+    "list": [
+      {
+        "orderId": "20260206123456789",
+        "productName": "小米手机",
+        "quantity": 1,
+        "price": 1999.00,
+        "status": 1,
+        "createTime": "2026-02-06 12:34:56"
+      }
+    ]
+  }
+}
+四、商品分类管理模块（新增完整模块）
+1. 管理员添加商品分类
+接口地址：/category/add
+请求方式：POST
+是否需要 Token：是
+角色权限：admin
+请求参数
+表格
+参数名	类型	必填	说明
+categoryName	String	是	分类名称
+parentId	Long	是	父分类 ID，顶级分类为 0
+sort	Integer	否	排序优先级，默认 0（数值越小越靠前）
+响应示例
+json
+{
+  "code": 200,
+  "msg": "分类添加成功",
+  "data": {
+    "categoryId": 1
+  }
+}
+2. 管理员修改商品分类
+接口地址：/category/update
+请求方式：POST
+是否需要 Token：是
+角色权限：admin
+请求参数
+表格
+参数名	类型	必填	说明
+categoryId	Long	是	分类 ID
+categoryName	String	否	分类名称
+parentId	Long	否	父分类 ID
+sort	Integer	否	排序优先级
+status	Integer	否	状态：1 启用 0 禁用
+响应示例
+json
+{
+  "code": 200,
+  "msg": "分类修改成功",
+  "data": null
+}
+3. 查询商品分类列表（树形结构）
+接口地址：/category/list
+请求方式：GET
+是否需要 Token：否
+请求参数（URL 传参）
+表格
+参数名	类型	必填	说明
+parentId	Long	否	父分类 ID，默认 0（查询顶级分类）
+响应示例
+json
+{
+  "code": 200,
+  "msg": "查询成功",
+  "data": [
+    {
+      "categoryId": 1,
+      "categoryName": "手机数码",
+      "parentId": 0,
+      "sort": 0,
+      "status": 1,
+      "children": [
+        {
+          "categoryId": 2,
+          "categoryName": "智能手机",
+          "parentId": 1,
+          "sort": 0,
+          "status": 1
+        }
+      ]
+    }
+  ]
+}
+五、商品管理模块（补充完善）
+1. 商品列表查询
+接口地址：/product/list
+请求方式：GET
+是否需要 Token：否
+请求参数（URL 传参）
+表格
+参数名	类型	必填	说明
+keyword	String	否	商品名称关键词
+categoryId	Long	否	分类 ID
+pageNum	Integer	是	页码，默认 1
+pageSize	Integer	是	每页条数，默认 10
+响应示例
+json
+{
+  "code": 200,
+  "msg": "查询成功",
+  "data": {
+    "total": 100,
+    "list": [
+      {
+        "productId": 1,
+        "name": "小米手机",
+        "price": 1999.00,
+        "stock": 100,
+        "category": "手机数码",
+        "imgUrl": "http://xxx.jpg",
+        "status": 2  // 2已上架 1待审核 0下架
+      }
+    ]
+  }
+}
+2. 商品详情查询
+接口地址：/product/{productId}
+请求方式：GET
+是否需要 Token：否
+请求参数：路径参数productId（商品 ID）
+响应示例
+json
+{
+  "code": 200,
+  "msg": "查询成功",
+  "data": {
+    "productId": 1,
+    "name": "小米手机",
+    "price": 1999.00,
+    "stock": 100,
+    "category": "手机数码",
+    "imgUrl": "http://xxx.jpg",
+    "description": "商品详情描述",
+    "status": 2,
+    "imageList": ["http://xxx1.jpg", "http://xxx2.jpg"]
+  }
+}
+3. 商家添加商品
+接口地址：/product/add
+请求方式：POST
+是否需要 Token：是
+角色权限：merchant
+请求参数
+表格
+参数名	类型	必填	说明
+name	String	是	商品名称
+price	Double	是	商品价格
+stock	Integer	是	库存
+categoryId	Long	是	商品分类 ID
+merchantId	Long	是	商家 ID
+imgUrl	String	否	商品封面图地址
+description	String	否	商品描述
+imageList	List<String>	否	商品图片地址列表
+响应示例
+json
+{
+  "code": 200,
+  "msg": "添加成功，等待审核",
+  "data": {
+    "productId": 1
+  }
+}
+4. 平台审核商品上下架
+接口地址：/product/updateStatus
+请求方式：POST
+是否需要 Token：是
+角色权限：admin
+请求参数
+表格
+参数名	类型	必填	说明
+productId	Long	是	商品 ID
+status	Integer	是	2 已上架 0 下架
+rejectReason	String	否	驳回原因（下架时可选）
+响应示例
+json
+{
+  "code": 200,
+  "msg": "操作成功",
+  "data": null
+}
+5. 商家修改商品信息（新增）
+接口地址：/product/update
+请求方式：POST
+是否需要 Token：是
+角色权限：merchant
+请求参数
+表格
+参数名	类型	必填	说明
+productId	Long	是	商品 ID
+name	String	否	商品名称
+price	Double	否	商品价格
+stock	Integer	否	库存
+categoryId	Long	否	分类 ID
+imgUrl	String	否	封面图地址
+description	String	否	商品描述
+响应示例
+json
+{
+  "code": 200,
+  "msg": "商品修改成功，等待审核",
+  "data": null
+}
+六、订单管理模块（补充完善）
+1. 创建订单
+接口地址：/order/create
+请求方式：POST
+是否需要 Token：是
+角色权限：consumer
+请求参数
+表格
+参数名	类型	必填	说明
+productId	Long	是	商品 ID
+quantity	Integer	是	购买数量
+receiverName	String	是	收货人姓名
+receiverPhone	String	是	收货人电话
+receiverAddress	String	是	收货地址
+响应示例
+json
+{
+  "code": 200,
+  "msg": "订单创建成功",
+  "data": {
+    "orderId": "20260206123456789"
+  }
+}
+2. 查询订单列表
+接口地址：/order/list
+请求方式：GET
+是否需要 Token：是
+请求参数（URL 传参）
+表格
+参数名	类型	必填	说明
+userId	Long	是	用户 ID
+status	Integer	否	订单状态：0 待支付 1 待发货 2 待收货 3 已完成 4 已取消
+pageNum	Integer	是	页码
+pageSize	Integer	是	每页条数
+响应示例
+json
+{
+  "code": 200,
+  "msg": "查询成功",
+  "data": {
+    "total": 10,
+    "list": [
+      {
+        "orderId": "20260206123456789",
+        "productName": "小米手机",
+        "quantity": 1,
+        "price": 1999.00,
+        "status": 0,
+        "createTime": "2026-02-06 12:34:56"
+      }
+    ]
+  }
+}
+3. 商家更新订单状态（发货）
+接口地址：/order/updateStatus
+请求方式：POST
+是否需要 Token：是
+角色权限：merchant
+请求参数
+表格
+参数名	类型	必填	说明
+orderId	String	是	订单号
+status	Integer	是	1 待发货 2 待收货 3 已完成 4 已取消
+logisticsNo	String	否	物流单号（状态为 2 时必填）
+响应示例
+json
+{
+  "code": 200,
+  "msg": "订单状态更新成功",
+  "data": null
+}
+4. 申请退款
+接口地址：/order/refund
+请求方式：POST
+是否需要 Token：是
+角色权限：consumer
+请求参数
+表格
+参数名	类型	必填	说明
+orderId	String	是	订单号
+refundAmount	Double	是	退款金额
+reason	String	是	退款原因
+响应示例
+json
+{
+  "code": 200,
+  "msg": "退款申请提交成功",
+  "data": null
+}
+5. 管理员审核退款申请（新增）
+接口地址：/refund/audit
+请求方式：POST
+是否需要 Token：是
+角色权限：admin
+请求参数
+表格
+参数名	类型	必填	说明
+applyId	Long	是	退款申请 ID
+status	Integer	是	审核状态：1 已通过 2 已驳回
+rejectReason	String	否	驳回原因（状态为 2 时必填）
+响应示例
+json
+{
+  "code": 200,
+  "msg": "退款审核操作成功",
+  "data": null
+}
+6. 查询退款申请列表（新增）
+接口地址：/refund/list
+请求方式：GET
+是否需要 Token：是
+角色权限：admin/consumer/merchant
+请求参数（URL 传参）
+表格
+参数名	类型	必填	说明
+userId	Long	否	用户 ID（消费者查询）
+orderId	String	否	订单号
+status	Integer	否	审核状态：0 待审核 1 已通过 2 已驳回
+pageNum	Integer	是	页码
+pageSize	Integer	是	每页条数
+响应示例
+json
+{
+  "code": 200,
+  "msg": "查询成功",
+  "data": {
+    "total": 5,
+    "list": [
+      {
+        "applyId": 1,
+        "orderId": "20260206123456789",
+        "userId": 1,
+        "refundAmount": 1999.00,
+        "reason": "商品质量问题",
+        "status": 0,
+        "createTime": "2026-02-07 10:00:00"
+      }
+    ]
+  }
+}
+七、支付管理模块
+1. 订单支付
+接口地址：/pay/payOrder
+请求方式：POST
+是否需要 Token：是
+请求参数
+表格
+参数名	类型	必填	说明
+orderId	String	是	订单号
+payType	String	是	支付方式：alipay/wechat
+响应示例
+json
+{
+  "code": 200,
+  "msg": "支付链接生成成功",
+  "data": {
+    "payUrl": "https://xxx.pay.com/xxx"
+  }
+}
+2. 支付回调通知
+接口地址：/pay/callback
+请求方式：POST
+是否需要 Token：否
+请求参数：第三方支付平台自动推送的参数（如支付状态、订单号、支付金额、支付流水号等）
+响应示例
+json
+{
+  "code": 200,
+  "msg": "success"  // 支付平台要求固定返回success表示处理成功
+}
+3. 查询支付记录（新增）
+接口地址：/pay/record
+请求方式：GET
+是否需要 Token：是
+请求参数（URL 传参）
+表格
+参数名	类型	必填	说明
+orderId	String	是	订单号
+响应示例
+json
+{
+  "code": 200,
+  "msg": "查询成功",
+  "data": {
+    "recordId": 1,
+    "orderId": "20260206123456789",
+    "payNo": "202602061234567890123456",
+    "payAmount": 1999.00,
+    "payType": "alipay",
+    "payTime": "2026-02-06 12:40:00"
+  }
+}
+八、购物车模块
+1. 添加商品到购物车
+接口地址：/cart/add
+请求方式：POST
+是否需要 Token：是
+请求参数
+表格
+参数名	类型	必填	说明
+userId	Long	是	用户 ID
+productId	Long	是	商品 ID
+quantity	Integer	是	数量
+响应示例
+json
+{
+  "code": 200,
+  "msg": "添加购物车成功",
+  "data": null
+}
+2. 查询购物车列表
+接口地址：/cart/list
+请求方式：GET
+是否需要 Token：是
+请求参数：URL 传参userId（用户 ID）
+响应示例
+json
+{
+  "code": 200,
+  "msg": "查询成功",
+  "data": [
+    {
+      "cartId": 1,
+      "productId": 1,
+      "productName": "小米手机",
+      "price": 1999.00,
+      "quantity": 1,
+      "imgUrl": "http://xxx.jpg"
+    }
+  ]
+}
+3. 修改购物车商品数量（新增）
+接口地址：/cart/update
+请求方式：POST
+是否需要 Token：是
+请求参数
+表格
+参数名	类型	必填	说明
+cartId	Long	是	购物车 ID
+quantity	Integer	是	新数量
+响应示例
+json
+{
+  "code": 200,
+  "msg": "购物车更新成功",
+  "data": null
+}
+4. 删除购物车商品（新增）
+接口地址：/cart/delete
+请求方式：POST
+是否需要 Token：是
+请求参数
+表格
+参数名	类型	必填	说明
+cartId	Long	是	购物车 ID
+响应示例
+json
+{
+  "code": 200,
+  "msg": "购物车商品删除成功",
+  "data": null
+}
+九、系统统计模块（新增）
+1. 管理员查询平台数据概览（新增）
+接口地址：/statistics/overview
+请求方式：GET
+是否需要 Token：是
+角色权限：admin
+响应示例
+json
+{
+  "code": 200,
+  "msg": "查询成功",
+  "data": {
+    "totalUser": 1000,
+    "totalMerchant": 50,
+    "totalProduct": 500,
+    "totalOrder": 2000,
+    "totalSales": 1000000.00
+  }
+}
+2. 商家查询店铺经营数据（新增）
+接口地址：/statistics/merchant
+请求方式：GET
+是否需要 Token：是
+角色权限：merchant
+请求参数（URL 传参）
+表格
+参数名	类型	必填	说明
+merchantId	Long	是	商家 ID
+startTime	String	否	开始时间（yyyy-MM-dd）
+endTime	String	否	结束时间（yyyy-MM-dd）
+响应示例
+json
+{
+  "code": 200,
+  "msg": "查询成功",
+  "data": {
+    "totalOrder": 100,
+    "totalSales": 50000.00,
+    "productSalesList": [
+      {
+        "productId": 1,
+        "productName": "小米手机",
+        "salesCount": 20,
+        "salesAmount": 39980.00
+      }
+    ]
+  }
+}
+总结
+核心补充点：新增了商品分类管理、商家入驻审核、退款审核、系统统计四大核心模块，完善了用户 / 商品 / 订单 / 购物车的全生命周期接口，覆盖了 admin/merchant/consumer 三类角色的所有核心操作。
+权限管控：明确了每个接口的角色权限（admin/merchant/consumer），并新增 403 权限不足的响应状态码，符合实际业务的权限隔离需求。
+业务完整性：补充了商品修改、购物车编辑、支付记录查询、经营数据统计等高频业务接口，确保接口文档能够支撑完整的电商平台运营管理。

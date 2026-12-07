@@ -1,0 +1,157 @@
+/* ==========================================================================
+   后台（平台 / 商家）暗色适配
+   --------------------------------------------------------------------------
+   两个 Dashboard 里有大量历史硬编码的浅色卡片，这里用作用域限定 +
+   !important 统一压回暗色表面，避免逐条改 2000 行 scoped CSS。
+   ========================================================================== */
+
+#app .dashboard-container {
+  background: transparent !important;
+  color: var(--ink);
+}
+
+#app .dashboard-container .el-card,
+#app .dashboard-container .dashboard-card,
+#app .dashboard-container .overview-card,
+#app .dashboard-container .stat-card,
+#app .dashboard-container .info-card,
+#app .dashboard-container .merchant-info-card,
+#app .dashboard-container .product-card,
+#app .dashboard-container .order-card,
+#app .dashboard-container .refund-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02)),
+    rgba(8, 12, 20, 0.62) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+  box-shadow: var(--shadow-sm) !important;
+  backdrop-filter: blur(18px);
+}
+
+#app .dashboard-container .el-card__header {
+  border-bottom-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+
+#app .dashboard-container .card-title,
+#app .dashboard-container .card-subtitle,
+#app .dashboard-container h1,
+#app .dashboard-container h2,
+#app .dashboard-container h3,
+#app .dashboard-container h4 {
+  color: var(--ink) !important;
+}
+
+#app .dashboard-container .overview-card-title,
+#app .dashboard-container .stat-label,
+#app .dashboard-container .card-header p,
+#app .dashboard-container .empty-state,
+#app .dashboard-container .el-descriptions__label {
+  color: var(--ink-3) !important;
+}
+
+#app .dashboard-container .overview-card-value,
+#app .dashboard-container .stat-value {
+  color: var(--ink) !important;
+}
+
+#app .dashboard-container .el-table,
+#app .dashboard-container .el-table__inner-wrapper,
+#app .dashboard-container .el-table tr,
+#app .dashboard-container .el-table td.el-table__cell {
+  background: transparent !important;
+  color: var(--ink-2) !important;
+}
+
+#app .dashboard-container .el-table th.el-table__cell {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: var(--ink-2) !important;
+}
+
+#app .dashboard-container .el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
+  background: rgba(169, 210, 255, 0.07) !important;
+}
+
+#app .dashboard-container .el-input__wrapper,
+#app .dashboard-container .el-textarea__inner,
+#app .dashboard-container .el-select__wrapper {
+  background: rgba(255, 255, 255, 0.045) !important;
+  box-shadow: 0 0 0 1px var(--line-strong) inset !important;
+  color: var(--ink) !important;
+}
+
+#app .dashboard-container .el-input__inner,
+#app .dashboard-container .el-textarea__inner,
+#app .dashboard-container .el-select__placeholder {
+  color: var(--ink) !important;
+}
+
+#app .dashboard-container .el-dialog,
+#app .dashboard-container .el-message-box {
+  background: #0b111a !important;
+  border: 1px solid var(--line) !important;
+}
+
+#app .dashboard-container .el-dialog__title,
+#app .dashboard-container .el-message-box__title {
+  color: var(--ink) !important;
+}
+
+#app .dashboard-container .el-form-item__label {
+  color: var(--ink-2) !important;
+}
+
+#app .dashboard-container .el-tabs__item {
+  color: var(--ink-3) !important;
+}
+
+#app .dashboard-container .el-tabs__item.is-active {
+  color: var(--ink) !important;
+}
+
+#app .dashboard-container .el-divider {
+  border-color: var(--line) !important;
+}
+
+#app .dashboard-container .el-empty__description p,
+#app .dashboard-container .el-empty__description {
+  color: var(--ink-3) !important;
+}
+
+#app .dashboard-container .el-tag {
+  border-color: var(--line) !important;
+}
+
+
+#app .dashboard-container .card-header,
+#app .dashboard-container .el-card__header {
+  background: transparent !important;
+  border-bottom-color: var(--line) !important;
+}
+
+#app .dashboard-container .overview-card-icon,
+#app .dashboard-container .stat-icon {
+  background: rgba(169, 210, 255, 0.12) !important;
+  color: #cfe6ff !important;
+  border: 1px solid rgba(169, 210, 255, 0.16) !important;
+}
+
+#app .dashboard-container .dashboard-content {
+  background: transparent !important;
+}
+
+
+#app .dashboard-container .user-dropdown {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+}
+
+#app .dashboard-container .user-dropdown .username {
+  color: var(--ink-2) !important;
+}
+
+
+#app .dashboard-container .product-price {
+  color: var(--brand) !important;
+}
