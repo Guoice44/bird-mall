@@ -6,6 +6,7 @@
 ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
+[![build](https://github.com/Guoice44/bird-mall/actions/workflows/build.yml/badge.svg)](https://github.com/Guoice44/bird-mall/actions/workflows/build.yml)
 
 > 毕业设计项目重构版：后端按业务域拆分为 11 个模块，前端重做为完整的购物平台界面，并集中修复了一批编译、分页、鉴权、越权、库存与退款流程上的问题。
 
